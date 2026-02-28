@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Long Video Generator</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+textarea {
+    width: 90%;
+    height: 200px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 12px 25px;
+    margin-top: 15px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    background: #00ff99;
+    cursor: pointer;
+}
+
+#preview {
+    margin-top: 30px;
+    width: 80%;
+    height: 400px;
+    background: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎬 AI Long Video Generator</h1>
+
+<textarea id="textInput" placeholder="Enter your long story here..."></textarea>
+<br>
+<button onclick="generateVideo()">Generate AI Video</button>
+
+<div id="preview">Video Preview Area</div>
+
+<script>
+
+function generateVideo() {
+
+    let text = document.getElementById("textInput").value;
+    let preview = document.getElementById("preview");
+
+    if(text.trim() === "") {
+        alert("Please enter some text.");
+        return;
+    }
+
+    // Split text into scenes
+    let scenes = text.split(".");
+    let index = 0;
+
+    function showScene() {
+
+        if(index >= scenes.length) return;
+
+        preview.innerText = scenes[index];
+
+        // AI Voice
+        let speech = new SpeechSynthesisUtterance(scenes[index]);
+        speech.lang = "en-US"; // Change language if needed
+        window.speechSynthesis.speak(speech);
+
+        index++;
+
+        setTimeout(showScene, 4000);
+    }
+
+    showScene();
+}
+
+</script>
+
+</body>
+</html>
